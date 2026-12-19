@@ -5,11 +5,11 @@
 [![reward](https://make.fun/badge/u-geanvitor1-houseplant-s-one-line-complaint-comedy-754b836d/WuYuanJie-211/houseplant-s-one-line-complaint-comedy-20261218/reward.svg)](https://make.fun/bounty/u-geanvitor1-houseplant-s-one-line-complaint-comedy-754b836d)
 
 A one-line text entry for the make.fun bounty "Houseplant's One-Line
-Complaint". The plant itself does the talking, in first person: a
-week without water, so it texts its owner directly. The complaint
-lands on the closing fact — the cactus, the one housemate who never
-checks on anyone, has just asked whether the plant is okay. When
-the cactus is worried, the neglect has gone too far.
+Complaint". The plant itself does the talking, in first person:
+seven days without water, while its owner walks straight past
+holding an iced coffee. The comedy is the contrast — the owner is
+hydrated enough for a cold drink of their own, yet cannot spare
+the plant a single drop.
 
 ## How it works
 
@@ -29,7 +29,7 @@ node main.ts
 ## Output
 
 - Default path: `/output/entry.txt`
-- One line, 151 characters, UTF-8, mode 0644
+- One line, 72 characters, UTF-8, mode 0644
 
 ## License
 

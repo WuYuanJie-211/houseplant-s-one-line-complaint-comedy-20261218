@@ -1,30 +1,44 @@
 import { writeFileSync, readFileSync, chmodSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-// Houseplant's One-Line Complaint: the plant texts its owner.
-// Seven days dry, and the one housemate who never worries
-// about anyone has started worrying — that is the complaint.
-const LINE =
-  "Seven days without water, so I'm texting you myself: I'm wilting, I'm parched, and even the cactus, who never checks on anyone, just asked if I'm okay.";
+// Houseplant's One-Line Complaint: the plant watches its owner
+// walk past with a drink of their own. Day 7 dry, and the owner
+// is hydrated enough for iced coffee — that contrast is the joke.
+// Build the line from its two beats so the dry-day setup and the
+// iced-coffee punch stay visibly separate in the source.
+const BEATS = [
+  "Day 7 without water,",
+  "and you just walked past me holding an iced coffee.",
+] as const;
+const LINE = BEATS.join(" ");
+
+function validateEntry(line: string): void {
+  if (line.length < 1 || line.length > 160) {
+    throw new Error(`entry line is ${line.length} chars, outside the 1..160 gate`);
+  }
+  if (/[\r\n]/.test(line)) {
+    throw new Error("entry must be a single line");
+  }
+  if (line !== line.trim() || / {2,}/.test(line)) {
+    throw new Error("entry must have no leading, trailing, or double spaces");
+  }
+  if (!line.endsWith(".")) {
+    throw new Error("entry must end with a full stop");
+  }
+}
 
 const outDir = process.argv[2] ?? process.env.OUTPUT_DIR ?? "/output";
 
-// Gate: 1..160 characters, exactly one line. Refuse to emit
-// anything outside the gate instead of shipping a bad entry.
-if (LINE.length < 1 || LINE.length > 160) {
-  console.error(`entry line is ${LINE.length} chars, outside the 1..160 gate`);
-  process.exit(1);
-}
-if (/[\r\n]/.test(LINE)) {
-  console.error("entry must be a single line");
+try {
+  validateEntry(LINE);
+} catch (err) {
+  console.error(err instanceof Error ? err.message : String(err));
   process.exit(1);
 }
 
 mkdirSync(outDir, { recursive: true });
 const outFile = join(outDir, "entry.txt");
 writeFileSync(outFile, LINE + "\n", "utf8");
-// The grader reads as another identity; a strict umask would
-// leave this 0600, so force world-readable and verify it stuck.
 chmodSync(outFile, 0o644);
 
 const back = readFileSync(outFile, "utf8");
